@@ -1,5 +1,6 @@
+
 using UnityEngine;
-using AlgoWorks.DataStructures;
+using SkillNexus.DataStructures;
 
 public class LinkedListTest : MonoBehaviour
 {
@@ -11,15 +12,15 @@ public class LinkedListTest : MonoBehaviour
         list.Add(20);
         list.Add(30);
 
-        Debug.Log("Cantidad: " + list.Count);
+        Debug.Log("Count: " + list.Count);
 
         list.Traverse(item => Debug.Log(item));
 
-        Debug.Log("Existe 20: " + list.Find(20));
+        Debug.Log("Contains 20: " + list.Find(20));
 
         list.Remove(20);
 
-        Debug.Log("Después de eliminar 20:");
+        Debug.Log("After removing 20:");
 
         list.Traverse(item => Debug.Log(item));
     }
