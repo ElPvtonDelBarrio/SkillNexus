@@ -1,5 +1,5 @@
 using UnityEngine;
-using AlgoWorks.DataStructures;
+using SkillNexus.DataStructures;
 
 public class NodeTest : MonoBehaviour
 {

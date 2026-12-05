@@ -1,4 +1,4 @@
-namespace AlgoWorks.DataStructures
+namespace SkillNexus.DataStructures
 {
     public class Node<T> // T: Generic type parameter that allows the Node class to store data of any type.
     {
