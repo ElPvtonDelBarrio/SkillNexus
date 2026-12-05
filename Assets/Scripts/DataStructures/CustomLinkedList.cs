@@ -1,10 +1,11 @@
 using System;
+using System.Collections.Generic;
 
-using AlgoWorks.DataStructures;
-
-public class CustomLinkedList<T>
+namespace SkillNexus.DataStructures
 {
-    private Node<T> head;
+    public class CustomLinkedList<T>
+    {
+        private Node<T> head;
     private int count;
 
     public CustomLinkedList()
@@ -102,5 +103,6 @@ public class CustomLinkedList<T>
             action(current.Data);
             current = current.Next;
         }
+    }
     }
 }
