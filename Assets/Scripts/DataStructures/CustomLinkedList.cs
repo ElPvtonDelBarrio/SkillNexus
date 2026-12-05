@@ -1,3 +1,4 @@
+
 using System;
 using System.Collections.Generic;
 
@@ -5,104 +6,120 @@ namespace SkillNexus.DataStructures
 {
     public class CustomLinkedList<T>
     {
+        // Attributes
         private Node<T> head;
-    private int count;
+        private int count;
 
-    public CustomLinkedList()
-    {
-        head = null;
-        count = 0;
-    }
-
-    public int Count
-    {
-        get { return count; }
-    }
-
-    public bool IsEmpty()
-    {
-        return count == 0;
-    }
-
-    public void Add(T item)
-    {
-        Node<T> newNode = new Node<T>(item);
-
-        if (head == null)
+        // Constructor
+        public CustomLinkedList()
         {
-            head = newNode;
-            count++;
-            return;
+            head = null;
+            count = 0;
         }
 
-        Node<T> current = head;
-
-        while (current.Next != null)
+        // Returns the number of elements
+        public int Count
         {
-            current = current.Next;
+            get { return count; }
         }
 
-        current.Next = newNode;
-        count++;
-    }
-
-    public bool Find(T item)
-    {
-        Node<T> current = head;
-
-        while (current != null)
+        // Checks whether the list is empty
+        public bool IsEmpty()
         {
-            if (current.Data.Equals(item))
+            return count == 0;
+        }
+
+        // Adds an element at the end of the list
+        public void Add(T item)
+        {
+            Node<T> newNode = new Node<T>(item);
+
+            if (head == null)
             {
-                return true;
+                head = newNode;
+                count++;
+                return;
             }
 
-            current = current.Next;
+            Node<T> current = head;
+
+            while (current.Next != null)
+            {
+                current = current.Next;
+            }
+
+            current.Next = newNode;
+            count++;
         }
 
-        return false;
-    }
-
-    public bool Remove(T item)
-    {
-        if (head == null)
+        // Searches for an element safely
+        public bool Find(T item)
         {
+            Node<T> current = head;
+
+            while (current != null)
+            {
+                if (EqualityComparer<T>.Default.Equals(
+                    current.Data, item))
+                {
+                    return true;
+                }
+
+                current = current.Next;
+            }
+
             return false;
         }
 
-        if (head.Data.Equals(item))
+        // Removes the first occurrence of an element
+        public bool Remove(T item)
         {
-            head = head.Next;
-            count--;
-            return true;
-        }
-
-        Node<T> current = head;
-
-        while (current.Next != null)
-        {
-            if (current.Next.Data.Equals(item))
+            if (head == null)
             {
-                current.Next = current.Next.Next;
+                return false;
+            }
+
+            if (EqualityComparer<T>.Default.Equals(
+                head.Data, item))
+            {
+                head = head.Next;
                 count--;
                 return true;
             }
 
-            current = current.Next;
+            Node<T> current = head;
+
+            while (current.Next != null)
+            {
+                if (EqualityComparer<T>.Default.Equals(
+                    current.Next.Data, item))
+                {
+                    current.Next = current.Next.Next;
+                    count--;
+                    return true;
+                }
+
+                current = current.Next;
+            }
+
+            return false;
         }
 
-        return false;
-    }
-
-    public void Traverse(Action<T> action)
-    {
-        Node<T> current = head;
-
-        while (current != null)
+        // Traverses all elements safely
+        public void Traverse(Action<T> action)
         {
-            action(current.Data);
-            current = current.Next;
+            if (action == null)
+            {
+                throw new ArgumentNullException(nameof(action));
+            }
+
+            Node<T> current = head;
+
+            while (current != null)
+            {
+                action(current.Data);
+                current = current.Next;
+            }
         }
-    }
     }
 }
